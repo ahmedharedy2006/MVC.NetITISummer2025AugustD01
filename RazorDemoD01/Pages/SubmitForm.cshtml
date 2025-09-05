@@ -1,0 +1,58 @@
+﻿@page
+@model RazorDemoD01.Pages.SubmitFormModel
+@{
+}
+
+<style>
+    .title {
+        color: green
+    }
+</style>
+
+<h1 class="title">Student Registration</h1>
+
+@* Form That Take Data From Student*@
+
+<form>
+
+    <br />
+    <hr />
+    <br />
+
+    <label for="idCode">Code</label>
+    <input type="number" name="idCode" /> @* name is used as Key in the Query String*@
+
+    <br />
+    <hr />
+    <br />
+
+    <label for="userName">User Name</label>
+    <input type="text" name="userName" />
+
+    <br />
+    <hr />
+    <br />
+
+    <label for="showMess">Show Message</label>
+    <input type="radio" name="showMess" />
+
+    <br />
+    <hr />
+    <br />
+
+    <input type="submit" class="btn btn-outline-primary" />
+</form>
+
+
+@{
+    string? code = Request.Query["idCode"];
+    string? userName = Request.Query["userName"];
+    string? showMess = Request.Query["showMess"];
+
+    if(!string.IsNullOrEmpty(code) && !string.IsNullOrEmpty(userName) && showMess != null)
+    {
+        <h1>Hello: @userName, Your Code Is: @code</h1>
+        <h1 style="color:red" >Hello: @userName, Your Code Is: @code</h1>
+        <h1 class="title">Hello: @userName, Your Code Is: @code</h1>
+    }
+}

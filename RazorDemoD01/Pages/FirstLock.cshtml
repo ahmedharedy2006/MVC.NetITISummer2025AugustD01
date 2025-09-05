@@ -1,0 +1,46 @@
+﻿@page
+
+@{
+    Layout = "_MyLayout";
+}
+@model RazorDemoD01.Pages.FirstLockModel
+
+
+<style>
+    .m{
+        color:blue
+    }
+
+</style>
+
+<h1 style="color:red">Welcome From First Lock h1</h1>
+<h2 class="m">Welcome From First Lock h2</h2>
+
+<p>P Tag</p>
+
+int x = 10; => Text
+
+@{
+    int z = 10;
+}
+
+@{
+    int y = 10;
+
+    y++;
+
+    <h1>Y = @y</h1>
+}
+
+<h1>Y = @y</h1>
+
+@for(int i = 0; i < 5; i++)
+{
+    int g = 10;
+    <h1>@i</h1>
+}
+
+<script>
+
+</script>
+
